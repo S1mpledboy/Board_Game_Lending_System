@@ -24,10 +24,7 @@ namespace WindowsFormsApp1
         }
 
 
-        private void Logowanie_Load(object sender, EventArgs e)
-        {
-            
-        }
+    
 
         private void CloseAppBTN_Click(object sender, EventArgs e)
         {
@@ -38,11 +35,11 @@ namespace WindowsFormsApp1
         private void LogInBTN_Click(object sender, EventArgs e)
         {
             #region Login Logic
-            if (String.IsNullOrWhiteSpace(LoginInput.Text))
+            if (string.IsNullOrWhiteSpace(LoginInput.Text))
             {
                 MessageBox.Show("Wprowadż Login!");
             }
-            else if (String.IsNullOrWhiteSpace(PasswordInputBar.Text))
+            else if (string.IsNullOrWhiteSpace(PasswordInputBar.Text))
             {
                 MessageBox.Show("Wprowadż Hasło!");
             }
@@ -97,12 +94,7 @@ namespace WindowsFormsApp1
         {
             
             connectionString.DataSource = baseAddrese;
-            connectionString.InitialCatalog = "LendAppDataBase";
-            connectionString.TrustServerCertificate = true;
-            connectionString.Authentication = SqlAuthenticationMethod.SqlPassword;
-            connectionString.UserID = user;
-            connectionString.Password = userPassword;
-            ProgramManager.connection = new SqlConnection(connectionString.ConnectionString);
+            ProgramManager.connection = new SQLiteConnection(connectionString.ConnectionString);
             ProgramManager.connection.Open();
             isConnectionSucceful = true;
             

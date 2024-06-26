@@ -7,14 +7,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Microsoft.Data.SqlClient;
+using System.Data.SQLite;
 
 namespace WindowsFormsApp1
 {
     public partial class LendGameForm : Form
     {
 
-        SqlDataReader reader;
+        SQLiteDataReader reader;
         public LendGameForm()
         {
             InitializeComponent();
@@ -35,7 +35,7 @@ namespace WindowsFormsApp1
             box.DataSource = data.DefaultView;
         }
         //LoadData adds only string value type !!!
-        private DataTable LoadData(SqlCommand command)
+        private DataTable LoadData(SQLiteCommand command)
         {
             reader = command.ExecuteReader();
             DataTable Table = new DataTable();
@@ -64,7 +64,7 @@ namespace WindowsFormsApp1
         }
         private void UpdateGameList()
         {
-            ProgramManager.games = LoadData(ProgramManager.commandsSet["GetGameListCommand"]);
+            ProgramManager.games = LoadData(ProgramManager.commandsSet["GetAvailableGameListCommand"]);
             PopulateComboBox(GameListBox, ProgramManager.games, "GameName");
         }
     }

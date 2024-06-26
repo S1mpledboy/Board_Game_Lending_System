@@ -141,7 +141,7 @@ namespace WindowsFormsApp1
             this.IPAddress.Name = "IPAddress";
             this.IPAddress.Size = new System.Drawing.Size(385, 24);
             this.IPAddress.TabIndex = 6;
-            this.IPAddress.Text = "WIN-60PDT1RLSD6\\BOARDGAMELEND";
+            this.IPAddress.Text = "E:\\NewBase\\GameLendDB.db";
             // 
             // Logowanie
             // 
@@ -166,7 +166,6 @@ namespace WindowsFormsApp1
             this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "Logowanie";
             this.Text = "Logowanie";
-            this.Load += new System.EventHandler(this.Logowanie_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 

@@ -22,10 +22,11 @@ namespace WindowsFormsApp1
         public static Dictionary<string, SQLiteCommand> commandsSet = new Dictionary<string, SQLiteCommand>() ;
         public static void StartProgrm()
         {
-            commandsSet.Add("GetLendersListCommand", new SQLiteCommand("Select Name from LendersList"));
-            commandsSet.Add("GetGameListCommand", new SQLiteCommand("Select GameName from Planszowki Where Event = 1"));
-            commandsSet.Add("LendGameCommand", new SQLiteCommand("UPDATE TOP (1) Planszowki SET Event = 2, LenderName = @lenderName Where Event = 1 AND GameName = @gameName"));
-            commandsSet.Add("AddLender", new SQLiteCommand("INSERT INTO LendersList(Name, Surname, PhoneNumber, Description) VALUES(@Name, @Surname, @PhoneNumber, @Description)"));
+            commandsSet.Add("GetLendersListCommand", new SQLiteCommand("Select Name from LendersTable"));
+            commandsSet.Add("GetAvailableGameListCommand", new SQLiteCommand("Select GameName from BoardGames Where Event = true AND LendedBy IS NULL OR LendedBy = ''"));
+            commandsSet.Add("LendGameCommand", new SQLiteCommand("UPDATE BoardGames SET LendedBy = @lenderName WHERE Event = 1 AND GameName = @gameName"));
+            commandsSet.Add("AddLender", new SQLiteCommand("INSERT INTO LendersTable(Name, Surname, PhoneNumber) VALUES(@Name, @Surname, @PhoneNumber)"));
+            commandsSet.Add("GetLenderID", new SQLiteCommand("SELECT ID FROM LendersTable WHERE Name = @lenderName"));
             Application.Run(loginForm);
         }
 

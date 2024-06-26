@@ -16,6 +16,7 @@ namespace WindowsFormsApp1
     {
         readonly string pattern = "(-\\.?)";
         string trimedPhoneNumber;
+        int lender_ID;
         public AddLender()
         {
             InitializeComponent();
@@ -45,9 +46,10 @@ namespace WindowsFormsApp1
                 && !string.IsNullOrWhiteSpace(PhoneNumberInput.Text))
             {
 
-                GetLenderInfo();
+                SetLenderInfo();
                 ProgramManager.commandsSet["AddLender"].ExecuteNonQuery();
-                MessageBox.Show("Nowy wypozyczajacy został dodany");
+                ProgramManager.commandsSet["GetLenderID"].Parameters.AddWithValue("@lenderName", LednderNameInput.Text);
+
                 ClearInfo();
                 
             }
@@ -62,20 +64,19 @@ namespace WindowsFormsApp1
             trimedPhoneNumber = Regex.Replace(stringToTrim, pattern, string.Empty);
             return trimedPhoneNumber;
         }
-        private void GetLenderInfo()
+        private void SetLenderInfo()
         {
             ProgramManager.commandsSet["AddLender"].Parameters.AddWithValue("@Name", LednderNameInput.Text);
             ProgramManager.commandsSet["AddLender"].Parameters.AddWithValue("@Surname", LenderSurnameInput.Text);
             //The phone number should be trimmed before added to the database
             ProgramManager.commandsSet["AddLender"].Parameters.AddWithValue("@PhoneNumber", TrimPhoneNumber(PhoneNumberInput.Text));
-            ProgramManager.commandsSet["AddLender"].Parameters.AddWithValue("@Description", AdditionalInfo.Text);
+            
         }
         private void ClearInfo()
         {
             LednderNameInput.Text = string.Empty;
             LenderSurnameInput.Text = string.Empty;
             PhoneNumberInput.Text = string.Empty;
-            AdditionalInfo.Text = string.Empty;
             ProgramManager.commandsSet["AddLender"].Parameters.Clear();
         }
         
@@ -83,6 +84,8 @@ namespace WindowsFormsApp1
         {
             PhoneNumberInput.SelectionStart = 0;
         }
+
+
     }
 
 }
